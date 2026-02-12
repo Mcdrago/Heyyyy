@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#ffd6e7,#ffeaf4);
+  animation:fadeBody 2s ease-in-out;
+}
+@keyframes fadeBody{from{opacity:0}to{opacity:1}}
+
+.typing{
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+  margin-top:120px;
+  color:#ff2e75;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:3px solid #ff2e75;
+  width:0;
+  animation:typing 3s steps(20,end) forwards;
+}
+@keyframes typing{to{width:100%}}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.yes{background:#ff2e75;color:white}
+.no{background:#444;color:white;position:relative}
+.music-btn{background:#ff77aa;color:white}
+
+.hidden{display:none}
+
+/* Lily Glow */
+#lily{
+  font-size:130px;
+  animation:pop 1.5s ease forwards, glow 2s infinite alternate;
+}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{from{text-shadow:0 0 10px #ff69b4}to{text-shadow:0 0 40px #ff1493}}
+
+#letter{
+  max-width:600px;
+  margin:30px auto;
+  font-size:22px;
+  line-height:1.8;
+  font-family:'Great Vibes',cursive;
+  opacity:0;
+  animation:fadeIn 4s forwards;
+  animation-delay:2s;
+}
+@keyframes fadeIn{to{opacity:1}}
+
+canvas{
+  position:fixed;
+  top:0;left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<h1 class="typing">Hello Love 💗</h1>
+
+<button class="music-btn" onclick="toggleMusic()">Play / Pause Music 🎶</button>
+
+<div id="proposal">
+  <h2>Will you be mine forever?</h2>
+  <button class="yes" onclick="sayYes()">Kabul Hai 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div id="flowerSection" class="hidden">
+  <button onclick="showFlower()">Grab Your Flower 🌸</button>
+</div>
+
+<div id="flowerArea" class="hidden">
+  <div id="lily">🌸</div>
+  <div id="letter">
+    When you love someone,<br>
+    you have to be brave —<br>
+    brave enough to tell them you love them,<br>
+    or brave enough to watch them love someone else.<br><br>
+    And I don’t want to be the second one.<br><br>
+    As I said earlier…<br>
+    I intend to be your last.<br><br>
+    Yours,<br>
+    Santa Klaus ❤️
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+/* Floating elements */
+setInterval(()=>{
+  const el=document.createElement("div");
+  el.innerHTML=["💖","🧸","🌸","✨"][Math.floor(Math.random()*4)];
+  el.style.position="fixed";
+  el.style.lef
